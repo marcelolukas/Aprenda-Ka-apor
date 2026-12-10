@@ -1,0 +1,34 @@
+* {
+  margin: 0px;
+  padding: 0px;
+  box-sizing: border-box;
+}
+.praticar {
+  background-color: #fed859;
+}
+.container-praticar {
+  background-color: #fed859;
+  color: black;
+  width: 100%;
+  font-family: "Open Sans", system-ui, sans-serif;
+  width: min(1280px, 100% - 2 * clamp(16px, 3vw, 40px));
+  margin-inline: auto;
+  padding-top: 36px;
+}
+
+.container-praticar-texto h2 {
+  font-family: "Open Sans", system-ui, sans-serif;
+  font-size: 50px;
+  font-weight: 800;
+  letter-spacing: -3.72px;
+  line-height: 62.4px;
+  word-spacing: 0px;
+}
+
+.container-praticar-texto p {
+  margin-top: 10px;
+  font-family: "Open Sans", system-ui, sans-serif;
+  font-size: 16px;
+  line-height: 26.4px;
+  word-spacing: 0px;
+}

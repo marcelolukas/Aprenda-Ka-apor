@@ -51,11 +51,16 @@
   display: inline-block;
   color: #103d2e;
   font-weight: 700;
-  font-family: Open Sans, system-ui, sans-serif;
+  font-family:
+    Open Sans,
+    system-ui,
+    sans-serif;
   border-bottom: 2px solid #103d2e;
   font-size: 14px;
   margin-top: auto;
-  transition: transform 0.3s ease, color 0.3s ease;
+  transition:
+    transform 0.3s ease,
+    color 0.3s ease;
 }
 
 .card-btn:hover {
@@ -74,6 +79,28 @@
 
 .card-btn:hover .seta {
   transform: translate(5px, 4px);
+}
+
+.busca-sinais {
+  flex: 1;
+  width: 320px;
+  padding: 10px 40px 10px 14px;
+  border-radius: 8px;
+  font-size: 16px;
+  font-weight: 00;
+  outline: none;
+
+  /* Ícone de lupa na cor */
+  background-image: url("/Aprenda-Ka-apor/assets/icons/search.svg");
+  background-repeat: no-repeat;
+  background-position: right 14px center;
+  background-size: 16px 16px;
+}
+
+/* Oculta o "X" nativo do navegador para não ficar em cima da lupa */
+.busca-sinais::-webkit-search-cancel-button {
+  -webkit-appearance: none;
+  appearance: none;
 }
 
 /* Responsividade */
