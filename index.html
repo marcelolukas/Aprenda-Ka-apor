@@ -277,17 +277,111 @@
         </div>
       </section>
 
-      <section class="praticar">
+      <section class="praticar-sinais">
         <div class="container-praticar-texto">
-          <h2>Que tal praticar?</h2>
+          <h2>Que tal praticar alguns sinais?</h2>
           <p>
-            Voce observa um movimento que estudou e pratica usando a web, o
-            objetivo é mostrar como o povo ka'apor usa a longuagem de sinais
-            para se comuncair
+            Observe os movimentos dos sinais e pratique com a ajuda da sua
+            webcam. Conheça uma das formas de comunicação do povo Ka’apor.
           </p>
         </div>
 
-        <div></div>
+        <div class="container-praticar-cards">
+          <!-- CARD DE DEMONSTRAÇÃO -->
+          <div class="container-demontracao-sinais">
+            <div class="container-demontracao-sinais-texto">
+              <p class="tag">
+                <span class="fundo-numero">1</span>
+                OBSERVE O SINAL
+              </p>
+
+              <h4>Palavra: Açúcar</h4>
+              <p>Descubra como sinalizá-la na língua de sinais Ka’apor.</p>
+
+              <figure class="figura-sinal">
+                <div class="player">
+                  <video
+                    class="video-demontracao-sinal"
+                    id="video-sinal"
+                    loop
+                    playsinline
+                  >
+                    <source src="videos/acucar-sinal.mp4" type="video/mp4" />
+                    Seu navegador não suporta a reprodução de vídeos.
+                  </video>
+
+                  <input
+                    type="range"
+                    id="progress"
+                    min="0"
+                    max="100"
+                    value="0"
+                    aria-label="Progresso do vídeo"
+                  />
+
+                  <button
+                    class="btn-play"
+                    id="btnPlay"
+                    type="button"
+                    aria-label="Reproduzir ou pausar vídeo"
+                  >
+                    <svg
+                      id="iconePlay"
+                      viewBox="0 0 24 24"
+                      width="28"
+                      height="28"
+                      fill="currentColor"
+                      aria-hidden="true"
+                    >
+                      <path d="M8 5v14l11-7z" />
+                    </svg>
+
+                    <svg
+                      id="iconePause"
+                      viewBox="0 0 24 24"
+                      width="28"
+                      height="28"
+                      fill="currentColor"
+                      aria-hidden="true"
+                      hidden
+                    >
+                      <path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z" />
+                    </svg>
+                  </button>
+                </div>
+
+                <figcaption>
+                  Fonte:
+                  <a
+                    href="https://projetolucinda.com.br/lexico/"
+                    target="_blank"
+                    rel="noopener"
+                  >
+                    Projeto Lucinda
+                  </a>
+                </figcaption>
+              </figure>
+            </div>
+          </div>
+
+          <!-- CARD DA WEBCAM -->
+          <div class="container-webcam">
+            <div class="container-webcam-elementos">
+              <p class="tag">
+                <span class="fundo-numero">2</span>
+                PRATIQUE O SINAL
+              </p>
+
+              <h4>Reproduza o sinal</h4>
+
+              <p>Posicione-se de frente para a sua webcam.</p>
+
+              <div class="webcam-preview">
+                <span>Área da webcam</span>
+              </div>
+            </div>
+          </div>
+        </div>
       </section>
     </main>
     <script src="script.js" defer></script>

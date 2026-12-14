@@ -1,34 +1,41 @@
 # Aprende Ka’apor
 
+![Logotipo do projeto Aprende Ka’apor](assets/logo-aprende-kaapor-deitada.png)
+
 Protótipo de uma plataforma educacional dedicada à apresentação do povo Ka’apor e de sua língua de sinais. O projeto aproxima tecnologia, educação e valorização cultural por meio de conteúdo informativo, cartões de sinais e uma experiência inicial de prática.
 
-> **Status:** projeto em desenvolvimento. Os sinais, textos descritivos e materiais visuais ainda devem passar por documentação e validação antes de uma publicação definitiva.
-
-## Sobre o projeto
-
-A página apresenta informações introdutórias sobre o povo Ka’apor, sua história, seus conhecimentos tradicionais e sua língua de sinais. O site também contém uma área experimental para explorar sinais e uma seção inicial dedicada à prática.
+> [!IMPORTANT]
+> Este projeto está em desenvolvimento. Os sinais, textos e materiais visuais ainda precisam passar por documentação, revisão e validação antes de uma publicação definitiva.
 
 O projeto é realizado pelo **NEABI Tia Ciata da Universidade Tecnológica Federal do Paraná (UTFPR), campus Cornélio Procópio**.
 
-## Funcionalidades atuais
+## Funcionalidades
 
-- Página inicial responsiva com apresentação do projeto.
-- Seções informativas sobre o povo e a língua de sinais Ka’apor.
-- Cartões experimentais para apresentação dos sinais.
-- Campo de busca que filtra os cartões pelo conteúdo visível.
-- Animações de revelação durante a rolagem da página.
-- Respeito à preferência do sistema por movimento reduzido.
-- Seção introdutória “Que tal praticar?”.
+- Página inicial responsiva com apresentação do projeto e do povo Ka’apor.
+- Seções sobre história, cultura, conhecimentos tradicionais e língua de sinais.
+- Cartões experimentais para explorar sinais.
+- Busca que filtra os cartões pelo conteúdo visível.
+- Animações de entrada durante a rolagem, com suporte à preferência por movimento reduzido.
+- Área de prática com vídeo demonstrativo do sinal de “açúcar”.
+- Controles personalizados de reprodução, pausa e progresso do vídeo.
+- Espaço visual reservado para uma futura integração com a webcam.
 - Navegação semântica e textos alternativos nas imagens informativas.
+
+## Estado atual
+
+A aplicação é um protótipo de front-end. O vídeo demonstrativo já pode ser reproduzido e percorrido pela barra de progresso, mas a área da webcam ainda é apenas uma representação visual: o site não solicita acesso à câmera nem analisa os movimentos do usuário.
+
+Os cartões, links e parte dos conteúdos também são provisórios. Consulte [Limitações conhecidas](#limitações-conhecidas) antes de usar o projeto em uma demonstração pública.
 
 ## Tecnologias
 
 - HTML5
 - CSS3
-- JavaScript
-- `IntersectionObserver` para as animações de rolagem
+- JavaScript puro
+- API `IntersectionObserver`
+- Elemento HTML `<video>`
 
-O projeto é estático e não utiliza framework, etapa de compilação ou gerenciador de pacotes.
+Não há framework, backend, banco de dados, etapa de compilação ou gerenciador de pacotes.
 
 ## Estrutura do projeto
 
@@ -38,6 +45,8 @@ Aprenda-Ka-apor/
 │   ├── icons/
 │   │   └── search.svg
 │   └── imagens e logotipos
+├── videos/
+│   └── acucar-sinal.mp4
 ├── card.css
 ├── index.html
 ├── praticar.css
@@ -46,14 +55,15 @@ Aprenda-Ka-apor/
 └── README.md
 ```
 
-| Arquivo ou pasta               | Descrição                                      |
-| ------------------------------ | ---------------------------------------------- |
-| [`index.html`](index.html)     | Estrutura e conteúdo da página inicial.        |
-| [`style.css`](style.css)       | Estilos gerais, layout responsivo e animações. |
-| [`card.css`](card.css)         | Estilos dos cartões e do campo de busca.       |
-| [`praticar.css`](praticar.css) | Estilos da seção de prática.                   |
-| [`script.js`](script.js)       | Animações de rolagem e filtro dos cartões.     |
-| [`assets/`](assets/)           | Logotipos, fotografias, ilustrações e ícones.  |
+| Caminho | Responsabilidade |
+| --- | --- |
+| [`index.html`](index.html) | Estrutura e conteúdo da página. |
+| [`style.css`](style.css) | Estilos globais, seções informativas, responsividade e animações. |
+| [`card.css`](card.css) | Cartões de sinais e campo de busca. |
+| [`praticar.css`](praticar.css) | Área de prática, player de vídeo e espaço da webcam. |
+| [`script.js`](script.js) | Animações de rolagem, filtro dos cartões e controles do vídeo. |
+| [`assets/`](assets/) | Logotipos, fotografias, ilustrações e ícones. |
+| [`videos/`](videos/) | Vídeos usados nas demonstrações dos sinais. |
 
 ## Executar localmente
 
@@ -61,20 +71,25 @@ Clone o repositório:
 
 ```bash
 git clone https://github.com/marcelolukas/Aprenda-Ka-apor.git
-cd Aprenda-Ka-apor
 ```
 
-Em seguida, abra o `index.html` com uma extensão como **Live Server** ou utilize outro servidor HTTP local.
+Como `praticar.css` é carregado atualmente pelo caminho absoluto `/Aprenda-Ka-apor/praticar.css`, inicie o servidor na pasta que contém o repositório. Por exemplo, com Python:
 
-Como alguns recursos atuais usam o caminho `/Aprenda-Ka-apor/`, a forma mais fiel de testar esses caminhos é iniciar o servidor na pasta que contém o repositório e acessar:
+```bash
+python -m http.server 8000
+```
+
+Depois, acesse:
 
 ```text
-http://localhost:5500/Aprenda-Ka-apor/
+http://localhost:8000/Aprenda-Ka-apor/
 ```
 
-## Formatação do código
+Também é possível usar a extensão **Live Server** do VS Code, desde que a raiz do servidor seja a pasta que contém `Aprenda-Ka-apor`.
 
-O HTML, o CSS, o JavaScript e este README podem ser verificados com o Prettier:
+## Formatação
+
+O HTML, o CSS, o JavaScript e a documentação podem ser verificados com o Prettier:
 
 ```bash
 npx prettier --check "**/*.{html,css,js,md}"
@@ -86,40 +101,27 @@ Para aplicar a formatação automaticamente:
 npx prettier --write "**/*.{html,css,js,md}"
 ```
 
-## Limitações atuais
+## Limitações conhecidas
 
 - Os cartões ainda usam conteúdo e imagens provisórios.
 - Os links “Conhecer sinal” ainda apontam para `#`.
-- A navegação indica rotas como `/sobre`, `/sinais`, `/praticar` e `/projeto`, mas essas páginas ainda não estão implementadas neste repositório.
-- O botão “Entre em Contato” aponta para `#contato`, mas a seção correspondente ainda não existe.
-- A seção de prática ainda é apenas introdutória e não possui interação.
+- As rotas `/sobre`, `/sinais`, `/praticar` e `/projeto` ainda não existem neste repositório.
+- O botão “Entre em Contato” aponta para `#contato`, mas essa seção ainda não foi criada.
+- A área da webcam é apenas visual e não captura vídeo.
+- A prática ainda não reconhece nem avalia os sinais feitos pelo usuário.
 - Não há backend, cadastro de usuários ou banco de dados.
 
 ## Próximos passos
 
-- Substituir os conteúdos provisórios por materiais documentados e validados.
-- Criar páginas ou seções para as rotas da navegação.
-- Implementar páginas de detalhes dos sinais.
-- Desenvolver a experiência interativa de prática.
-- Revisar conteúdo, acessibilidade e responsividade antes da publicação final.
+- Validar os sinais e materiais com as pessoas e instituições responsáveis.
+- Substituir textos, cartões e imagens provisórios por conteúdo documentado.
+- Implementar as páginas ou seções indicadas pela navegação.
+- Integrar a webcam com consentimento explícito e tratamento adequado de privacidade.
+- Desenvolver uma experiência de prática acessível, com instruções e feedback.
+- Revisar acessibilidade, responsividade e compatibilidade entre navegadores.
 
-## Histórico recente
+## Créditos e referências
 
-### 09/12/2026 — Estrutura e documentação
-
-- Correção da estrutura e da formatação do HTML.
-- Estilização do campo de busca com ícone próprio.
-- Inclusão da seção introdutória de prática.
-- Atualização do README para refletir o estado atual do projeto.
-
-### 04/12/2026 — Reformulação da página inicial
-
-- Inclusão da apresentação do projeto, das seções informativas e da área inicial para explorar sinais.
-
-### 29/11/2026 — Ícone de contato
-
-- Inclusão de um ícone decorativo no link “Entre em Contato”.
-
-## Referência
-
-- [Universidade Federal do Pará — Linguagem e cultura Ka’apor](https://radio.ufpa.br/index.php/universidade-multicampi/linguagem-e-cultura-kaapor/)
+- Vídeo do sinal de “açúcar”: [Projeto Lucinda](https://projetolucinda.com.br/lexico/).
+- Imagem destacada creditada na página a Greenpeace / Lunae Parracho.
+- Referência introdutória: [Universidade Federal do Pará — Linguagem e cultura Ka’apor](https://radio.ufpa.br/index.php/universidade-multicampi/linguagem-e-cultura-kaapor/).
