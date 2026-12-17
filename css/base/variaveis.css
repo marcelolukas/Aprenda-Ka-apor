@@ -1,0 +1,15 @@
+:root {
+  --cor-amarelo: #fed859;
+  --cor-amarelo-hover: #e6c14b;
+  --cor-azul: #263e91;
+  --cor-branco: #ffffff;
+  --cor-cinza-claro: whitesmoke;
+  --cor-preto: #111111;
+  --cor-texto-suave: #e1ece4;
+  --cor-verde: #103d2e;
+  --cor-verde-escuro: #0c251e;
+
+  --fonte-principal: "Open Sans", system-ui, sans-serif;
+  --largura-conteudo: 1280px;
+  --recuo-lateral: clamp(16px, 3vw, 40px);
+}

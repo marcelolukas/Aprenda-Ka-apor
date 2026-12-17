@@ -17,15 +17,27 @@ O projeto é realizado pelo **NEABI Tia Ciata da Universidade Tecnológica Feder
 - Busca que filtra os cartões pelo conteúdo visível.
 - Animações de entrada durante a rolagem, com suporte à preferência por movimento reduzido.
 - Área de prática com vídeo demonstrativo do sinal de “açúcar”.
-- Controles personalizados de reprodução, pausa e progresso do vídeo.
-- Espaço visual reservado para uma futura integração com a webcam.
+- Controles compactos de reprodução, pausa e progresso do vídeo, com exibição
+  temporária durante a reprodução.
+- Reprodução e pausa tanto pelo botão central quanto pelo clique direto no vídeo.
+- Interface experimental para uma futura integração com a webcam.
 - Navegação semântica e textos alternativos nas imagens informativas.
 
 ## Estado atual
 
-A aplicação é um protótipo de front-end. O vídeo demonstrativo já pode ser reproduzido e percorrido pela barra de progresso, mas a área da webcam ainda é apenas uma representação visual: o site não solicita acesso à câmera nem analisa os movimentos do usuário.
+A aplicação é um protótipo de front-end. O vídeo demonstrativo já pode ser reproduzido e percorrido pela barra de progresso. A integração com a webcam ainda está em desenvolvimento e não reconhece nem avalia os movimentos do usuário.
 
 Os cartões, links e parte dos conteúdos também são provisórios. Consulte [Limitações conhecidas](#limitações-conhecidas) antes de usar o projeto em uma demonstração pública.
+
+## Comportamento do player
+
+- Com o vídeo pausado, o botão central mostra o ícone **Play**.
+- Ao iniciar a reprodução, o controle desaparece suavemente, mesmo que o ponteiro permaneça sobre o player.
+- Durante a reprodução, entrar ou movimentar o ponteiro sobre o player mostra o ícone **Pause** temporariamente.
+- Após 1,6 segundo sem interação, o controle volta a desaparecer.
+- Clicar no vídeo ou no botão central alterna entre reprodução e pausa.
+- A barra inferior permite acompanhar e alterar a posição do vídeo.
+- O rótulo acessível do controle e o texto de valor da barra são atualizados conforme o estado e o tempo do vídeo.
 
 ## Tecnologias
 
@@ -43,27 +55,52 @@ Não há framework, backend, banco de dados, etapa de compilação ou gerenciado
 Aprenda-Ka-apor/
 ├── assets/
 │   ├── icons/
-│   │   └── search.svg
+│   │   ├── search.svg
+│   │   └── webcam.png
 │   └── imagens e logotipos
+├── css/
+│   ├── base/
+│   │   ├── global.css
+│   │   └── variaveis.css
+│   ├── componentes/
+│   │   ├── animacoes.css
+│   │   ├── cabecalho.css
+│   │   ├── cartoes-sinais.css
+│   │   └── player-video.css
+│   ├── paginas/
+│   │   ├── inicio.css
+│   │   └── pratica.css
+│   └── estilos.css
+├── js/
+│   ├── animacoes-rolagem.js
+│   ├── busca-sinais.js
+│   ├── player-video.js
+│   └── web-cam.js
 ├── videos/
 │   └── acucar-sinal.mp4
-├── card.css
 ├── index.html
-├── praticar.css
-├── script.js
-├── style.css
 └── README.md
 ```
 
-| Caminho | Responsabilidade |
-| --- | --- |
-| [`index.html`](index.html) | Estrutura e conteúdo da página. |
-| [`style.css`](style.css) | Estilos globais, seções informativas, responsividade e animações. |
-| [`card.css`](card.css) | Cartões de sinais e campo de busca. |
-| [`praticar.css`](praticar.css) | Área de prática, player de vídeo e espaço da webcam. |
-| [`script.js`](script.js) | Animações de rolagem, filtro dos cartões e controles do vídeo. |
-| [`assets/`](assets/) | Logotipos, fotografias, ilustrações e ícones. |
-| [`videos/`](videos/) | Vídeos usados nas demonstrações dos sinais. |
+| Caminho                                              | Responsabilidade                                                     |
+| ---------------------------------------------------- | -------------------------------------------------------------------- |
+| [`index.html`](index.html)                           | Estrutura e conteúdo da página.                                      |
+| [`css/estilos.css`](css/estilos.css)                 | Ponto de entrada e ordem explícita dos estilos.                      |
+| [`css/base/`](css/base/)                             | Variáveis de cores e tipografia, normalização e estrutura global.    |
+| [`css/componentes/`](css/componentes/)               | Cabeçalho, cartões, player e animações reutilizáveis.                |
+| [`css/paginas/`](css/paginas/)                       | Composição visual das seções da página inicial e da área de prática. |
+| [`js/animacoes-rolagem.js`](js/animacoes-rolagem.js) | Animações de entrada durante a rolagem.                              |
+| [`js/busca-sinais.js`](js/busca-sinais.js)           | Filtro dos cartões de sinais.                                        |
+| [`js/player-video.js`](js/player-video.js)           | Reprodução, pausa, controles temporários e barra de progresso.       |
+| [`js/web-cam.js`](js/web-cam.js)                     | Integração experimental com a câmera do dispositivo.                 |
+| [`assets/`](assets/)                                 | Logotipos, fotografias, ilustrações e ícones.                        |
+| [`videos/`](videos/)                                 | Vídeos usados nas demonstrações dos sinais.                          |
+
+## Organização do código
+
+O arquivo [`css/estilos.css`](css/estilos.css) é o único ponto de entrada dos estilos. Seus imports seguem do escopo mais amplo para o mais específico: variáveis, base global, componentes e estilos de página. Essa ordem reduz conflitos de especificidade e mantém cores e tipografia centralizadas.
+
+As funcionalidades principais estão separadas por responsabilidade. Os módulos de animação, busca e player usam escopo isolado e só prosseguem quando encontram os elementos necessários na página. O estado nativo do elemento `<video>` é a fonte de verdade do player, evitando controles dessincronizados e registros duplicados de eventos.
 
 ## Executar localmente
 
@@ -73,19 +110,23 @@ Clone o repositório:
 git clone https://github.com/marcelolukas/Aprenda-Ka-apor.git
 ```
 
-Como `praticar.css` é carregado atualmente pelo caminho absoluto `/Aprenda-Ka-apor/praticar.css`, inicie o servidor na pasta que contém o repositório. Por exemplo, com Python:
+Entre na pasta do repositório e inicie um servidor estático. Por exemplo, com
+Python:
 
 ```bash
+cd Aprenda-Ka-apor
 python -m http.server 8000
 ```
 
 Depois, acesse:
 
 ```text
-http://localhost:8000/Aprenda-Ka-apor/
+http://localhost:8000/
 ```
 
-Também é possível usar a extensão **Live Server** do VS Code, desde que a raiz do servidor seja a pasta que contém `Aprenda-Ka-apor`.
+Também é possível usar a extensão **Live Server** do VS Code. Todos os caminhos
+internos são relativos à raiz do projeto e funcionam tanto localmente quanto no
+GitHub Pages.
 
 ## Formatação
 
@@ -101,13 +142,27 @@ Para aplicar a formatação automaticamente:
 npx prettier --write "**/*.{html,css,js,md}"
 ```
 
+## Verificações realizadas
+
+Durante a refatoração, foram verificados:
+
+- carregamento da página em navegador baseado em Chromium, nos tamanhos desktop e móvel;
+- estados de Play e Pause, ocultação temporizada e clique direto no vídeo;
+- atualização e navegação pela barra de progresso;
+- filtro dos cartões pelo campo de busca;
+- animações de rolagem e comportamento com movimento reduzido;
+- sintaxe dos arquivos JavaScript com Node.js;
+- formatação de HTML, CSS, JavaScript e Markdown com Prettier.
+
+A integração experimental com a webcam não faz parte das funcionalidades validadas nesta etapa.
+
 ## Limitações conhecidas
 
 - Os cartões ainda usam conteúdo e imagens provisórios.
 - Os links “Conhecer sinal” ainda apontam para `#`.
 - As rotas `/sobre`, `/sinais`, `/praticar` e `/projeto` ainda não existem neste repositório.
 - O botão “Entre em Contato” aponta para `#contato`, mas essa seção ainda não foi criada.
-- A área da webcam é apenas visual e não captura vídeo.
+- A integração com a webcam está incompleta e ainda não oferece uma experiência confiável de ativação, visualização e desativação da câmera.
 - A prática ainda não reconhece nem avalia os sinais feitos pelo usuário.
 - Não há backend, cadastro de usuários ou banco de dados.
 

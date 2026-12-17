@@ -1,0 +1,178 @@
+.praticar-sinais {
+  display: block;
+  padding-block: 36px;
+  background-color: var(--cor-amarelo);
+  color: var(--cor-preto);
+  font-family: var(--fonte-principal);
+}
+
+.container-praticar-texto,
+.container-praticar-cards {
+  width: min(var(--largura-conteudo), calc(100% - 2 * var(--recuo-lateral)));
+  margin-inline: auto;
+}
+
+.container-praticar-texto h2 {
+  margin: 0;
+  color: var(--cor-preto);
+  font-size: clamp(30px, 4vw, 50px);
+  font-weight: 800;
+  letter-spacing: -0.065em;
+  line-height: 1.248;
+}
+
+.container-praticar-texto p {
+  margin: 10px 0 0;
+  color: var(--cor-preto);
+  font-size: 16px;
+  line-height: 26.4px;
+}
+
+.container-praticar-cards {
+  display: flex;
+  flex-direction: row;
+  align-items: stretch;
+  gap: 24px;
+  margin-top: 36px;
+}
+
+.praticar-sinais .container-demontracao-sinais,
+.praticar-sinais .container-webcam {
+  display: flex;
+  flex: 1 1 0;
+  width: auto;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  background: transparent;
+}
+
+.container-demontracao-sinais-texto,
+.container-webcam-elementos {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  min-width: 0;
+  padding: 20px;
+  border: 1px solid var(--cor-preto);
+  border-radius: 16px;
+  background-color: var(--cor-cinza-claro);
+  color: var(--cor-preto);
+}
+
+.praticar-sinais .tag {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: fit-content;
+  margin: 0;
+  color: var(--cor-verde);
+  font-size: 14px;
+  font-weight: 800;
+}
+
+.praticar-sinais .fundo-numero {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 28px;
+  min-height: 30px;
+  padding: 5px 10px;
+  border-radius: 4px;
+  background-color: var(--cor-azul);
+  color: var(--cor-branco);
+}
+
+.container-praticar-cards h4 {
+  margin: 15px 0 0;
+  color: var(--cor-preto);
+  font-size: 21px;
+  font-weight: 800;
+  line-height: 1.3;
+}
+
+.container-praticar-cards h4 + p {
+  margin: 12px 0 24px;
+  color: var(--cor-verde);
+  font-size: 15.2px;
+  font-weight: 400;
+  line-height: 1.6;
+}
+
+.praticar-sinais .webcam-preview {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  margin-top: auto;
+  margin-bottom: 39px;
+  padding: 12px;
+  border-radius: 16px;
+  background-color: var(--cor-verde);
+  color: var(--cor-branco);
+  text-align: center;
+  flex-direction:column;
+  gap:22px;
+}
+
+
+/* Icon Web Cam */
+.icon-web-cam {
+    width: 62px;
+}
+
+/* Botao para acessar web cam*/
+
+.botao-ativa-webcam{
+  margin-top:10px;
+  width: 140px;
+  height: 36px;
+  border-radius: 6px;
+  border: 1px solid black;
+  background-color: #FED859;
+  color: #103D2E;
+  font-weight: bold;
+  font-family: "Open Sans", system-ui, sans-serif;
+  cursor: pointer;
+  box-shadow: 0 4px 6px rgba(0, 0, 0 0.2); 
+  transition: transform 0.1s ease, background-color 0.1s ease, box-shadow 0.1s ease; 
+  font-size:14px;
+}
+
+.botao-ativa-webcam:hover{
+  transform: translateY(-2px);
+    box-shadow: 0 6px 10px rgba(0, 0, 0 0.25); 
+    color:black;
+}
+
+.botao-ativa-webcam:active {
+  transform: translateY(2px) scale(0.98); 
+}
+
+#webcam{
+  display: none;
+  width: 640px;
+  max-width:100%;
+  border-radius: 8px;
+}
+@media (max-width: 768px) {
+  .container-praticar-cards {
+    flex-direction: column;
+  }
+
+  .praticar-sinais .container-demontracao-sinais,
+  .praticar-sinais .container-webcam {
+    flex: 0 1 auto;
+    width: 100%;
+  }
+
+  .container-demontracao-sinais-texto,
+  .container-webcam-elementos {
+    padding: 16px;
+  }
+
+  .praticar-sinais .webcam-preview {
+    margin-bottom: 0;
+  }
+}

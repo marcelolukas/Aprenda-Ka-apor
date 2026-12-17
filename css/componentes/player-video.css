@@ -1,0 +1,116 @@
+.praticar-sinais .figura-sinal {
+  width: 100%;
+  margin: auto 0 0;
+}
+
+.praticar-sinais .player {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: auto auto;
+  gap: 4px;
+  width: 100%;
+  max-width: none;
+}
+
+.praticar-sinais .video-demontracao-sinal {
+  grid-area: 1 / 1;
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  margin: 0;
+  border: 1px solid gray;
+  border-radius: 16px;
+  background-color: var(--cor-preto);
+  object-fit: contain;
+  cursor: pointer;
+}
+
+.praticar-sinais .btn-play {
+  position: relative;
+  z-index: 1;
+  grid-area: 1 / 1;
+  place-self: center;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 54px;
+  height: 54px;
+  border: 2px solid rgb(255 255 255 / 80%);
+  border-radius: 50%;
+  background: rgb(0 0 0 / 55%);
+  color: var(--cor-branco);
+  opacity: 1;
+  visibility: visible;
+  backdrop-filter: blur(6px);
+  cursor: pointer;
+  transition:
+    transform 0.2s ease,
+    background 0.2s ease,
+    opacity 0.3s ease,
+    visibility 0s linear 0s;
+}
+
+.praticar-sinais .btn-play [data-icone-video="pause"] {
+  display: none;
+}
+
+.praticar-sinais .player.esta-reproduzindo .btn-play [data-icone-video="play"] {
+  display: none;
+}
+
+.praticar-sinais
+  .player.esta-reproduzindo
+  .btn-play
+  [data-icone-video="pause"] {
+  display: block;
+}
+
+.praticar-sinais .btn-play:hover {
+  transform: scale(1.08);
+  background: rgb(0 0 0 / 85%);
+}
+
+.praticar-sinais .player.esta-reproduzindo .btn-play {
+  pointer-events: none;
+  opacity: 0;
+  visibility: hidden;
+  transition-delay: 0s, 0s, 0s, 0.3s;
+}
+
+.praticar-sinais .player.esta-reproduzindo.controles-visiveis .btn-play,
+.praticar-sinais .player.esta-reproduzindo .btn-play:focus-visible {
+  pointer-events: auto;
+  opacity: 1;
+  visibility: visible;
+  transition-delay: 0s;
+}
+
+.praticar-sinais .btn-play:focus-visible {
+  outline: 3px solid var(--cor-amarelo);
+  outline-offset: 3px;
+}
+
+.praticar-sinais .barra-progresso-video {
+  grid-area: 2 / 1;
+  display: block;
+  width: 100%;
+  margin: 0;
+  accent-color: var(--cor-amarelo);
+  cursor: pointer;
+}
+
+.praticar-sinais figcaption {
+  margin-top: 5px;
+  color: #444444;
+  font-size: 12px;
+  line-height: 1.5;
+  text-align: right;
+}
+
+.praticar-sinais figcaption a {
+  color: var(--cor-azul);
+  text-decoration: underline;
+}

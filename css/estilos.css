@@ -1,0 +1,11 @@
+@import url("https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;700;800&display=swap");
+
+/* A ordem dos imports vai do mais genérico ao mais específico. */
+@import url("base/variaveis.css");
+@import url("base/global.css");
+@import url("componentes/animacoes.css");
+@import url("componentes/cabecalho.css");
+@import url("paginas/inicio.css");
+@import url("componentes/cartoes-sinais.css");
+@import url("paginas/pratica.css");
+@import url("componentes/player-video.css");

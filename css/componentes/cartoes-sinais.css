@@ -1,80 +1,88 @@
 .cards-grid {
-  margin-top: 52px;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 340px));
+  align-items: start;
+  gap: 44px;
   width: 100%;
+  margin-top: 52px;
 }
 
-#lista {
+.lista-sinais {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 432px;
   align-items: stretch;
-
-  list-style: none;
-  padding: 0;
+  gap: 432px;
   margin: 0;
+  padding: 0;
+  list-style: none;
 }
 
-#lista li {
+.lista-sinais li {
   min-width: 0;
 }
 
 .card {
+  display: flex;
+  flex-direction: column;
   width: 415.771px;
   height: 100%;
+  overflow: hidden;
+  border: 1px solid rgb(156 209 186 / 24%);
+  border-radius: 8px;
+  background-color: var(--cor-cinza-claro);
 }
 
 .card-img {
   width: 100%;
   height: auto;
+  border-bottom: 1px solid #000000;
+  border-radius: 8px;
 }
 
 .card-body {
-  color: #000000;
-  padding: 12px;
   display: flex;
-  flex-direction: column;
   flex: 1;
+  flex-direction: column;
+  padding: 12px;
+  color: #000000;
 }
 
 .card-title {
-  font-size: 19px;
   margin: 0;
+  font-size: 19px;
 }
 
 .card-text {
-  font-size: 15.2px;
   margin: 12px 0 24px;
+  font-size: 15.2px;
 }
 
 .card-btn {
-  text-decoration: none;
   display: inline-block;
-  color: #103d2e;
-  font-weight: 700;
-  font-family:
-    Open Sans,
-    system-ui,
-    sans-serif;
-  border-bottom: 2px solid #103d2e;
-  font-size: 14px;
   margin-top: auto;
+  border-bottom: 2px solid var(--cor-verde);
+  color: var(--cor-verde);
+  font-family: var(--fonte-principal);
+  font-size: 14px;
+  font-weight: 700;
+  text-decoration: none;
   transition:
     transform 0.3s ease,
     color 0.3s ease;
 }
 
 .card-btn:hover {
-  color: black;
   transform: translateX(4px);
+  color: #000000;
 }
 
 .seta {
-  transition: transform 0.3s ease;
   display: inline-block;
-  font-size: 30px;
-  color: black;
-  font-weight: bold;
   transform: translateY(4px);
+  color: #000000;
+  font-size: 30px;
+  font-weight: 700;
+  transition: transform 0.3s ease;
 }
 
 .card-btn:hover .seta {
@@ -86,32 +94,27 @@
   width: 320px;
   padding: 10px 40px 10px 14px;
   border-radius: 8px;
-  font-size: 16px;
-  font-weight: 00;
   outline: none;
-
-  /* Ícone de lupa na cor */
-  background-image: url("/Aprenda-Ka-apor/assets/icons/search.svg");
+  background-image: url("../../assets/icons/search.svg");
   background-repeat: no-repeat;
   background-position: right 14px center;
   background-size: 16px 16px;
+  font-size: 16px;
 }
 
-/* Oculta o "X" nativo do navegador para não ficar em cima da lupa */
 .busca-sinais::-webkit-search-cancel-button {
   -webkit-appearance: none;
   appearance: none;
 }
 
-/* Responsividade */
 @media (max-width: 900px) {
-  #lista {
+  .lista-sinais {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 
 @media (max-width: 600px) {
-  #lista {
+  .lista-sinais {
     grid-template-columns: 1fr;
   }
 }

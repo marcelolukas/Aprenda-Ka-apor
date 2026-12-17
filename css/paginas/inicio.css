@@ -1,0 +1,261 @@
+.hero {
+  --hero-arco: clamp(20px, 4.4vw, 84px);
+  --hero-enquadramento: center / cover;
+  --hero-sombra: linear-gradient(
+    90deg,
+    rgb(0 0 0 / 50%),
+    rgb(0 0 0 / 40%) 50%,
+    rgb(0 0 0 / 15%)
+  );
+
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  grid-template-rows: 1fr auto;
+  align-items: center;
+  row-gap: 12px;
+  min-height: min(51vw, 825px);
+  padding-block: clamp(26px, 4vw, 58px) calc(var(--hero-arco) + 6px);
+}
+
+.hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background:
+    var(--hero-sombra),
+    url("../../assets/hero-fundo-alta-resolucao.png") var(--hero-enquadramento)
+      no-repeat var(--cor-verde);
+  clip-path: polygon(
+    0 0,
+    100% 0,
+    100% calc(100% - var(--hero-arco) * 0.8),
+    87.5% calc(100% - var(--hero-arco) * 0.91),
+    75% calc(100% - var(--hero-arco) * 0.95),
+    50% calc(100% - var(--hero-arco) * 0.87),
+    25% calc(100% - var(--hero-arco) * 0.54),
+    0 100%
+  );
+  clip-path: shape(
+    from 0 0,
+    line to 100% 0,
+    line to 100% calc(100% - var(--hero-arco) * 0.8),
+    curve to 0 100% with 66.667% calc(100% - var(--hero-arco) * 1.16) / 33.333%
+      calc(100% - var(--hero-arco) * 0.89),
+    close
+  );
+  mask-image: linear-gradient(to left, #203c32 60%, transparent 140%);
+}
+
+.hero-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+  align-items: center;
+  gap: clamp(24px, 5vw, 72px);
+}
+
+.hero-imagem {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 14px;
+}
+
+.hero-rodape {
+  position: absolute;
+  bottom: 25px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+}
+
+.hero-credito,
+.hero-credito-neabi {
+  margin: 0 0 70px;
+  padding: 0;
+  opacity: 0.8;
+  color: rgb(255 255 255 / 80%);
+  font-family: var(--fonte-principal);
+  font-size: 0.8rem;
+  font-weight: 400;
+  text-shadow:
+    0 1px 3px var(--cor-verde-escuro),
+    0 0 5px var(--cor-verde-escuro);
+}
+
+.hero-credito-neabi {
+  text-align: left;
+}
+
+.hero-credito {
+  text-align: right;
+}
+
+.hero-content h1 {
+  display: block;
+  margin: 0;
+  color: var(--cor-branco);
+  font-family: var(--fonte-principal);
+  font-size: clamp(2rem, 5vw, 4.5rem);
+  font-weight: 700;
+  line-height: 1.05;
+}
+
+.hero-content p {
+  margin: 12px 0 17px;
+  color: var(--cor-texto-suave);
+  font-family: var(--fonte-principal);
+  font-size: 17px;
+  font-weight: 400;
+  line-height: 1.4;
+}
+
+.hero-content .btn {
+  display: inline-block;
+  padding: 12px 20px;
+  border-radius: 8px;
+  background-color: var(--cor-amarelo);
+  color: var(--cor-verde-escuro);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.hero-content .btn:hover {
+  transform: translateY(-3px);
+  background-color: var(--cor-amarelo-hover);
+  transition: all 0.3s ease;
+}
+
+.sobre-o-povo-kaapor {
+  margin-top: 80px;
+  background-color: var(--cor-verde);
+}
+
+.container.sobre-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+  align-items: start;
+  gap: clamp(24px, 5vw, 72px);
+}
+
+.sobre-figura {
+  margin: 0;
+}
+
+.sobre-imagem {
+  display: block;
+  width: 100%;
+  height: 500px;
+  border-radius: 12px;
+  object-fit: cover;
+}
+
+.sobre-imagem[src="assets/protagonismo.png"] {
+  object-position: left center;
+}
+
+.sobre-credito {
+  margin-top: 0.5em;
+}
+
+.sobre-destaque,
+.sobre-conteudo a,
+.sobre-figura figcaption a {
+  color: var(--cor-amarelo);
+}
+
+.sobre-conteudo {
+  align-self: start;
+}
+
+.sobre-conteudo h2 {
+  margin-top: 0;
+  margin-bottom: 16px;
+  color: var(--cor-branco);
+  font-family: var(--fonte-principal);
+  font-size: 53.6px;
+  font-weight: 700;
+  letter-spacing: -3.216px;
+  line-height: 1.05;
+}
+
+.sobre-conteudo p {
+  max-width: 620px;
+  margin-top: 0;
+  margin-bottom: 17px;
+  color: var(--cor-texto-suave);
+  font-family: var(--fonte-principal);
+  font-size: 16.64px;
+  font-weight: 400;
+  line-height: 29.12px;
+  text-align: justify;
+  word-spacing: 0;
+}
+
+.sobre-conteudo a {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.sobre-conteudo a:focus-visible {
+  outline: 2px solid var(--cor-amarelo);
+  outline-offset: 3px;
+}
+
+.sobre-fontes {
+  margin-top: 1rem;
+  font-size: 0.9rem;
+}
+
+.aprender-sinais {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  margin-top: 80px;
+  padding: 96px 0 40px;
+  background-color: var(--cor-azul);
+  clip-path: polygon(
+    0 0,
+    25% 38px,
+    50% 71px,
+    75% 79px,
+    87.5% 75px,
+    100% 64px,
+    100% 100%,
+    0 100%
+  );
+  font-family: var(--fonte-principal);
+}
+
+.titulo-aprender-sinais {
+  display: block;
+  align-items: start;
+  margin-top: 20px;
+  margin-bottom: 27px;
+  color: var(--cor-branco);
+  font-family: var(--fonte-principal);
+  font-size: 60px;
+  font-weight: 800;
+  letter-spacing: -3.72px;
+  line-height: 62.4px;
+  word-spacing: 0;
+}
+
+.descricao-aprender-sinais {
+  display: block;
+  align-items: start;
+  margin-top: 0;
+  color: var(--cor-texto-suave);
+  font-family: var(--fonte-principal);
+  font-size: 16px;
+  line-height: 26.4px;
+}
+
+@media (max-width: 600px) {
+  .hero-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
