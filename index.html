@@ -538,14 +538,6 @@
                   armazenar imagens.</span
                 >
 
-                <video
-                  id="webcam"
-                  autoplay
-                  playsinline
-                  width="640"
-                  height="480"
-                ></video>
-                <br />
                 <button
                   type="button"
                   class="botao-ativa-webcam"
@@ -553,7 +545,12 @@
                 >
                   Ativar camera
                 </button>
+
+                <br />
               </div>
+              <video id="webcam" autoplay playsinline></video>
+              <canvas id="canvas-landmarks"></canvas>
+              <button type="button" id="btn-fechar">Fechar câmera</button>
             </div>
           </div>
         </div>
@@ -562,6 +559,6 @@
     <script src="js/animacoes-rolagem.js" defer></script>
     <script src="js/busca-sinais.js" defer></script>
     <script src="js/player-video.js" defer></script>
-    <script src="js/web-cam.js" defer></script>
+    <script type="module" src="js/web-cam.js"></script>
   </body>
 </html>

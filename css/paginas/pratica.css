@@ -35,7 +35,19 @@
   gap: 24px;
   margin-top: 36px;
 }
-
+.container-webcam-elementos {
+  position: relative;
+  border-radius: 8px;
+  overflow: hidden;
+  flex-direction: column;
+  width: 100%;
+  min-width: 0;
+  padding: 20px;
+  border: 1px solid var(--cor-preto);
+  border-radius: 16px;
+  background-color: var(--cor-cinza-claro);
+  color: var(--cor-preto);
+}
 .praticar-sinais .container-demontracao-sinais,
 .praticar-sinais .container-webcam {
   display: flex;
@@ -47,8 +59,7 @@
   background: transparent;
 }
 
-.container-demontracao-sinais-texto,
-.container-webcam-elementos {
+.container-demontracao-sinais-texto {
   display: flex;
   flex-direction: column;
   width: 100%;
@@ -112,49 +123,91 @@
   background-color: var(--cor-verde);
   color: var(--cor-branco);
   text-align: center;
-  flex-direction:column;
-  gap:22px;
+  flex-direction: column;
+  gap: 22px;
 }
-
 
 /* Icon Web Cam */
 .icon-web-cam {
-    width: 62px;
+  width: 62px;
 }
 
 /* Botao para acessar web cam*/
 
-.botao-ativa-webcam{
-  margin-top:10px;
+.botao-ativa-webcam {
+  margin-top: 10px;
   width: 140px;
   height: 36px;
   border-radius: 6px;
   border: 1px solid black;
-  background-color: #FED859;
-  color: #103D2E;
+  background-color: #fed859;
+  color: #103d2e;
   font-weight: bold;
   font-family: "Open Sans", system-ui, sans-serif;
   cursor: pointer;
-  box-shadow: 0 4px 6px rgba(0, 0, 0 0.2); 
-  transition: transform 0.1s ease, background-color 0.1s ease, box-shadow 0.1s ease; 
-  font-size:14px;
+  box-shadow: 0 4px 6px rgba(0, 0, 0 0.2);
+  transition:
+    transform 0.1s ease,
+    background-color 0.1s ease,
+    box-shadow 0.1s ease;
+  font-size: 14px;
 }
 
-.botao-ativa-webcam:hover{
+.botao-ativa-webcam:hover {
   transform: translateY(-2px);
-    box-shadow: 0 6px 10px rgba(0, 0, 0 0.25); 
-    color:black;
+  box-shadow: 0 6px 10px rgba(0, 0, 0 0.25);
+  color: black;
 }
 
 .botao-ativa-webcam:active {
-  transform: translateY(2px) scale(0.98); 
+  transform: translateY(2px) scale(0.98);
 }
 
-#webcam{
+#webcam {
   display: none;
-  width: 640px;
-  max-width:100%;
+  width: 100%;
+  height: 100%;
   border-radius: 8px;
+  position: absolute;
+  top: 0;
+  left: 0;
+  object-fit: cover;
+  z-index: 10;
+  transform: scaleX(-1);
+}
+
+#btn-fechar {
+  display: none;
+  position: absolute;
+  top: 15px;
+  right: 15px;
+  z-index: 20;
+  padding: 8px 16px;
+  background-color: #fed859;
+  color: #103d2e;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: bold;
+}
+
+#webcam.ativo,
+#btn-fechar.ativo,
+#canvas-landmarks.ativo {
+  display: block;
+}
+
+#canvas-landmarks {
+  display: none;
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 15;
+  object-fit: cover;
+  pointer-events: none;
+  transform: scaleX(-1);
 }
 @media (max-width: 768px) {
   .container-praticar-cards {
