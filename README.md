@@ -13,7 +13,9 @@ O projeto é realizado pelo **NEABI Tia Ciata da Universidade Tecnológica Feder
 
 - Página inicial responsiva com apresentação do projeto e do povo Ka’apor.
 - Seções sobre história, cultura, conhecimentos tradicionais e língua de sinais.
-- Cartões experimentais para explorar sinais.
+- Cartões experimentais com vídeos locais dos sinais, reprodução automática
+  sem áudio, repetição contínua e controles nativos do navegador.
+- Acervo local inicial com 17 vídeos de sinais para expansão dos cartões.
 - Busca que filtra os cartões pelo conteúdo visível.
 - Animações de entrada durante a rolagem, com suporte à preferência por movimento reduzido.
 - Área de prática com vídeo demonstrativo do sinal de “açúcar”.
@@ -28,13 +30,28 @@ O projeto é realizado pelo **NEABI Tia Ciata da Universidade Tecnológica Feder
 
 ## Estado atual
 
-A aplicação é um protótipo de front-end. O vídeo demonstrativo pode ser
-reproduzido e percorrido pela barra de progresso. A webcam pode ser ativada para
-detectar e desenhar pontos do rosto, corpo e mãos em tempo real. A detecção
-identifica posições, mas ainda não classifica nem avalia qual sinal está sendo
-realizado pelo usuário.
+A aplicação é um protótipo de front-end. Os primeiros cartões já reproduzem
+vídeos locais, e o vídeo demonstrativo da área de prática pode ser reproduzido e
+percorrido pela barra de progresso. A webcam pode ser ativada para detectar e
+desenhar pontos do rosto, corpo e mãos em tempo real. A detecção identifica
+posições, mas ainda não classifica nem avalia qual sinal está sendo realizado
+pelo usuário.
 
-Os cartões, links e parte dos conteúdos também são provisórios. Consulte [Limitações conhecidas](#limitações-conhecidas) antes de usar o projeto em uma demonstração pública.
+O acervo contém 17 vídeos, mas somente os vídeos de “açúcar” e “bom” estão
+associados a cartões nesta versão. Os títulos, descrições, links e associações
+entre sinais e cartões ainda são provisórios. Consulte
+[Limitações conhecidas](#limitações-conhecidas) antes de usar o projeto em uma
+demonstração pública.
+
+## Vídeos dos cartões
+
+- Os vídeos começam automaticamente, sem áudio, e são repetidos continuamente.
+- Os controles nativos permitem reproduzir, pausar, ajustar o volume, percorrer
+  o vídeo e entrar em tela cheia, conforme o suporte do navegador.
+- O arquivo [`css/componentes/cartoes-sinais.css`](css/componentes/cartoes-sinais.css)
+  dimensiona os vídeos para ocupar a largura disponível no card.
+- Os demais arquivos disponíveis em [`videos/`](videos/) formam um acervo
+  inicial para a expansão futura da lista de sinais.
 
 ## Comportamento do player
 
@@ -65,6 +82,21 @@ As imagens da câmera são processadas localmente no navegador. O projeto não
 grava nem envia os frames para um servidor. A biblioteca, os arquivos WebAssembly
 e o modelo de detecção são carregados de serviços externos do MediaPipe.
 
+### Propriedades retornadas pela detecção
+
+| Propriedade               | Responsabilidade                     |
+| ------------------------- | ------------------------------------ |
+| `faceBlendshapes`         | Informações sobre expressões faciais |
+| `faceLandmarks`           | Coordenadas dos pontos do rosto      |
+| `poseLandmarks`           | Coordenadas dos pontos corporais     |
+| `poseWorldLandmarks`      | Coordenadas corporais em espaço 3D   |
+| `leftHandLandmarks`       | Coordenadas da mão esquerda          |
+| `rightHandLandmarks`      | Coordenadas da mão direita           |
+| `leftHandWorldLandmarks`  | Coordenadas 3D da mão esquerda       |
+| `rightHandWorldLandmarks` | Coordenadas 3D da mão direita        |
+
+![Mapeamento dos 21 pontos de referência detectados nas mãos pelo MediaPipe](assets/hand-landmarks.png)
+
 ## Tecnologias
 
 - HTML5
@@ -88,7 +120,8 @@ Aprenda-Ka-apor/
 │   ├── icons/
 │   │   ├── search.svg
 │   │   └── webcam.png
-│   └── imagens e logotipos
+│   ├── hand-landmarks.png
+│   └── demais imagens e logotipos
 ├── css/
 │   ├── base/
 │   │   ├── global.css
@@ -107,36 +140,41 @@ Aprenda-Ka-apor/
 │   ├── busca-sinais.js
 │   ├── holistic.js
 │   ├── player-video.js
+│   ├── reconhecimento-sinais.js
 │   └── web-cam.js
 ├── videos/
-│   └── acucar-sinal.mp4
+│   ├── acucar-sinal.mp4
+│   └── demais vídeos de sinais Ka’apor
 ├── index.html
 └── README.md
 ```
 
-| Caminho                                              | Responsabilidade                                                     |
-| ---------------------------------------------------- | -------------------------------------------------------------------- |
-| [`index.html`](index.html)                           | Estrutura e conteúdo da página.                                      |
-| [`css/estilos.css`](css/estilos.css)                 | Ponto de entrada e ordem explícita dos estilos.                      |
-| [`css/base/`](css/base/)                             | Variáveis de cores e tipografia, normalização e estrutura global.    |
-| [`css/componentes/`](css/componentes/)               | Cabeçalho, cartões, player e animações reutilizáveis.                |
-| [`css/paginas/`](css/paginas/)                       | Composição visual das seções da página inicial e da área de prática. |
-| [`js/animacoes-rolagem.js`](js/animacoes-rolagem.js) | Animações de entrada durante a rolagem.                              |
-| [`js/busca-sinais.js`](js/busca-sinais.js)           | Filtro dos cartões de sinais.                                        |
-| [`js/holistic.js`](js/holistic.js)                   | Inicialização e disponibilização do MediaPipe Holistic Landmarker.   |
-| [`js/player-video.js`](js/player-video.js)           | Reprodução, pausa, controles temporários e barra de progresso.       |
-| [`js/web-cam.js`](js/web-cam.js)                     | Webcam, ciclo de detecção e desenho dos landmarks no canvas.         |
-| [`assets/`](assets/)                                 | Logotipos, fotografias, ilustrações e ícones.                        |
-| [`videos/`](videos/)                                 | Vídeos usados nas demonstrações dos sinais.                          |
+| Caminho                                                      | Responsabilidade                                                     |
+| ------------------------------------------------------------ | -------------------------------------------------------------------- |
+| [`index.html`](index.html)                                   | Estrutura e conteúdo da página.                                      |
+| [`css/estilos.css`](css/estilos.css)                         | Ponto de entrada e ordem explícita dos estilos.                      |
+| [`css/base/`](css/base/)                                     | Variáveis de cores e tipografia, normalização e estrutura global.    |
+| [`css/componentes/`](css/componentes/)                       | Cabeçalho, cartões, player e animações reutilizáveis.                |
+| [`css/paginas/`](css/paginas/)                               | Composição visual das seções da página inicial e da área de prática. |
+| [`js/animacoes-rolagem.js`](js/animacoes-rolagem.js)         | Animações de entrada durante a rolagem.                              |
+| [`js/busca-sinais.js`](js/busca-sinais.js)                   | Filtro dos cartões de sinais.                                        |
+| [`js/holistic.js`](js/holistic.js)                           | Inicialização e disponibilização do MediaPipe Holistic Landmarker.   |
+| [`js/player-video.js`](js/player-video.js)                   | Reprodução, pausa, controles temporários e barra de progresso.       |
+| [`js/reconhecimento-sinais.js`](js/reconhecimento-sinais.js) | Arquivo reservado para a futura classificação dos sinais.            |
+| [`js/web-cam.js`](js/web-cam.js)                             | Webcam, ciclo de detecção e desenho dos landmarks no canvas.         |
+| [`assets/`](assets/)                                         | Logotipos, fotografias, ilustrações e ícones.                        |
+| [`videos/`](videos/)                                         | Vídeos usados nas demonstrações dos sinais.                          |
 
 ## Organização do código
 
 O arquivo [`css/estilos.css`](css/estilos.css) é o único ponto de entrada dos estilos. Seus imports seguem do escopo mais amplo para o mais específico: variáveis, base global, componentes e estilos de página. Essa ordem reduz conflitos de especificidade e mantém cores e tipografia centralizadas.
 
 As funcionalidades principais estão separadas por responsabilidade. Os módulos
-de animação, busca e player usam escopo isolado. O estado nativo do elemento
-`<video>` é a fonte de verdade do player, evitando controles dessincronizados e
-registros duplicados de eventos.
+de animação, busca e player usam escopo isolado. Os vídeos dos cartões usam os
+controles nativos do navegador, enquanto o vídeo da área de prática possui uma
+interface personalizada. Nessa interface, o estado nativo do elemento `<video>`
+é a fonte de verdade, evitando controles dessincronizados e registros duplicados
+de eventos.
 
 Na prática com webcam, [`js/holistic.js`](js/holistic.js) cria e reutiliza uma
 única instância do detector. [`js/web-cam.js`](js/web-cam.js) gerencia a
@@ -213,7 +251,10 @@ dispositivos móveis.
 
 ## Limitações conhecidas
 
-- Os cartões ainda usam conteúdo e imagens provisórios.
+- Os títulos, descrições e associações dos vídeos nos cartões ainda são
+  provisórios.
+- A origem, a autorização de uso e a validação cultural dos novos vídeos ainda
+  precisam ser documentadas antes de uma publicação definitiva.
 - Os links “Conhecer sinal” ainda apontam para `#`.
 - As rotas `/sobre`, `/sinais`, `/praticar` e `/projeto` ainda não existem neste repositório.
 - O botão “Entre em Contato” aponta para `#contato`, mas essa seção ainda não foi criada.
@@ -228,7 +269,9 @@ dispositivos móveis.
 ## Próximos passos
 
 - Validar os sinais e materiais com as pessoas e instituições responsáveis.
-- Substituir textos, cartões e imagens provisórios por conteúdo documentado.
+- Substituir textos e associações provisórias dos cartões por conteúdo
+  documentado.
+- Integrar ao catálogo os demais vídeos já disponíveis no diretório `videos/`.
 - Implementar as páginas ou seções indicadas pela navegação.
 - Adicionar estados visuais de carregamento, erro e disponibilidade do detector.
 - Desenvolver a classificação dos sinais a partir das sequências de landmarks.

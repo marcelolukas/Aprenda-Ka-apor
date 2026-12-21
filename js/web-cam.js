@@ -45,7 +45,6 @@ function desenharGrupo(landmarks, conexoes, cor) {
 function desenharResultados(resultados) {
   // Apaga os landmarks do frame anterior antes de desenhar os atuais.
   ctx.clearRect(0, 0, canvas.width, canvas.height);
-
   // Corpo, mão esquerda e mão direita usam conexões e cores diferentes para
   // facilitar a visualização dos resultados.
   desenharGrupo(
@@ -72,6 +71,8 @@ function desenharResultados(resultados) {
       lineWidth: 1,
     });
   }
+
+  console.log(resultados.rightHandLandmarks[0]?.[0]);
 }
 
 function loopDeteccao() {
