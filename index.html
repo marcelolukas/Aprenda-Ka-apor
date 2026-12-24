@@ -365,28 +365,68 @@
 
           <div class="cards-grid">
             <ul class="lista-sinais" data-lista-sinais>
-              <li data-categoria="saudacoes">
-                <article class="card reveal reveal-delay">
-                  <video
-                    class="video-sinais"
-                    src="videos/acucar-sinal.mp4"
-                    autoplay
-                    loop
-                    muted
-                    controls
-                  ></video>
-                  <div class="card-body">
-                    <h3 class="card-title">Açucar</h3>
-                    <p class="card-text">
-                      Nome e significado a inserir após documentação. Lorem
-                      ipsum dolor sit amet, consectetur adipiscing elit. Donec
-                    </p>
-                    <a href="#" class="card-btn">
-                      Conhecer sinal<span class="seta">&rarr;</span>
-                    </a>
-                  </div>
-                </article>
-              </li>
+              <li data-categoria="alimentacao">
+  <article class="card reveal reveal-delay">
+
+    <!-- Vídeo demonstrativo -->
+    <video
+      class="video-sinais"
+      src="videos/acucar-sinal.mp4"
+      autoplay
+      loop
+      muted
+      controls
+      playsinline
+    ></video>
+
+    <div class="card-body">
+
+
+      <!-- Nome do sinal -->
+      <h3 class="card-title">Açúcar</h3>
+
+      <!-- Descrição do movimento -->
+      <p class="card-text">
+        Aproxime o dedo indicador da boca e, em seguida,
+        movimente a mão para baixo, realizando um
+        movimento circular.
+      </p>
+
+      <!-- Características do sinal -->
+      <div class="card-caracteristicas">
+
+        <div class="card-caracteristica">
+          <span>Mãos utilizadas</span>
+          <strong>Uma mão</strong>
+        </div>
+
+        <div class="card-caracteristica">
+          <span>Localização</span>
+          <strong>Próximo à boca</strong>
+        </div>
+
+        <div class="card-caracteristica">
+          <span>Movimento</span>
+          <strong>Aproximação e rotação</strong>
+        </div>
+
+      </div>
+
+      <!-- Créditos do vídeo -->
+      <p class="card-fonte">
+        Vídeo:
+        <a
+          href="https://projetolucinda.com.br/lexico/"
+          target="_blank"
+          rel="noopener"
+        >
+          Projeto Lucinda
+        </a>
+      </p>
+
+    </div>
+  </article>
+</li>
 
               <li>
                 <article class="card reveal reveal-delay reveal-delay-2">
@@ -396,6 +436,7 @@
                     autoplay
                     loop
                     muted
+                    playsinline
                     controls
                   ></video>
                   <div class="card-body">
@@ -553,10 +594,8 @@
                 >
                   Ativar camera
                 </button>
-
-                <br />
               </div>
-              <video id="webcam" autoplay playsinline></video>
+              <video id="webcam" muted autoplay playsinline></video>
               <canvas id="canvas-landmarks"></canvas>
               <button type="button" id="btn-fechar">Fechar câmera</button>
             </div>

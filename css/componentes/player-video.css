@@ -98,6 +98,7 @@
   display: block;
   width: 100%;
   margin: 0;
+  min-height: 32px;
   accent-color: var(--cor-amarelo);
   cursor: pointer;
 }

@@ -13,7 +13,8 @@
   display: grid;
   grid-template-rows: 1fr auto;
   align-items: center;
-  row-gap: 12px;
+  row-gap: clamp(20px, 3vw, 40px);
+  grid-template-columns: minmax(0, 1fr);
   min-height: min(51vw, 825px);
   padding-block: clamp(26px, 4vw, 58px) calc(var(--hero-arco) + 6px);
 }
@@ -63,10 +64,7 @@
 }
 
 .hero-rodape {
-  position: absolute;
-  bottom: 25px;
-  left: 50%;
-  transform: translateX(-50%);
+  gap: 12px 32px;
   display: flex;
   justify-content: space-between;
   align-items: flex-end;
@@ -74,7 +72,7 @@
 
 .hero-credito,
 .hero-credito-neabi {
-  margin: 0 0 70px;
+  margin: 0;
   padding: 0;
   opacity: 0.8;
   color: rgb(255 255 255 / 80%);
@@ -130,7 +128,7 @@
 }
 
 .sobre-o-povo-kaapor {
-  margin-top: 80px;
+  margin-top: clamp(36px, 6vw, 80px);
   background-color: var(--cor-verde);
 }
 
@@ -148,7 +146,7 @@
 .sobre-imagem {
   display: block;
   width: 100%;
-  height: 500px;
+  height: clamp(340px, 40vw, 500px);
   border-radius: 12px;
   object-fit: cover;
 }
@@ -176,9 +174,9 @@
   margin-bottom: 16px;
   color: var(--cor-branco);
   font-family: var(--fonte-principal);
-  font-size: 53.6px;
+  font-size: clamp(1.875rem, 4vw, 3.35rem);
   font-weight: 700;
-  letter-spacing: -3.216px;
+  letter-spacing: -0.06em;
   line-height: 1.05;
 }
 
@@ -214,7 +212,7 @@
   display: flex;
   flex-direction: column;
   justify-content: center;
-  margin-top: 80px;
+  margin-top: clamp(36px, 6vw, 80px);
   padding: 96px 0 40px;
   background-color: var(--cor-azul);
   clip-path: polygon(
@@ -237,10 +235,10 @@
   margin-bottom: 27px;
   color: var(--cor-branco);
   font-family: var(--fonte-principal);
-  font-size: 60px;
+  font-size: clamp(2rem, 5vw, 3.75rem);
   font-weight: 800;
-  letter-spacing: -3.72px;
-  line-height: 62.4px;
+  letter-spacing: -0.062em;
+  line-height: 1.04;
   word-spacing: 0;
 }
 
@@ -254,8 +252,46 @@
   line-height: 26.4px;
 }
 
-@media (max-width: 600px) {
-  .hero-layout {
+video.sobre-imagem {
+  height: auto;
+  aspect-ratio: 16 / 9;
+  object-fit: contain;
+  background-color: var(--cor-preto);
+}
+
+@media (max-width: 850px) {
+  .hero-layout,
+  .container.sobre-layout {
     grid-template-columns: minmax(0, 1fr);
+    max-width: 640px;
+  }
+
+  .hero-rodape {
+    max-width: 640px;
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .hero-credito,
+  .sobre-conteudo p {
+    text-align: left;
+  }
+
+  .sobre-conteudo p {
+    max-width: none;
+    line-height: 1.6;
+  }
+
+  .sobre-figura {
+    order: 1;
+  }
+
+  .sobre-imagem {
+    height: auto;
+  }
+
+  .aprender-sinais {
+    padding-top: 44px;
+    clip-path: polygon(0 0, 25% 18px, 50% 32px, 75% 36px, 100% 28px, 100% 100%, 0 100%);
   }
 }

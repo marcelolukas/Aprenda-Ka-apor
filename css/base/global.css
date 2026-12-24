@@ -4,6 +4,7 @@
 
 body {
   margin: 0;
+  overflow-wrap: anywhere;
   background-color: var(--cor-verde);
   color: var(--cor-branco);
   font-family: var(--fonte-principal);

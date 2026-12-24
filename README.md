@@ -43,9 +43,27 @@ entre sinais e cartões ainda são provisórios. Consulte
 [Limitações conhecidas](#limitações-conhecidas) antes de usar o projeto em uma
 demonstração pública.
 
+## Layout responsivo
+
+Cada seção se adapta à largura disponível. Por exemplo, em uma tela de 768 px,
+o catálogo exibe dois cartões por linha e a câmera fica abaixo da demonstração.
+
+| Seção                        | Comportamento por largura de tela                                                                                               |
+| ---------------------------- | ------------------------------------------------------------------------------------------------------------------------------- |
+| Cabeçalho                    | Até 1100 px, a navegação fica abaixo do logotipo e do botão de contato. Até 600 px, os links formam duas colunas.               |
+| Abertura e conteúdo cultural | Até 850 px, o texto aparece acima da imagem ou do vídeo. Os créditos da abertura têm espaço próprio abaixo do conteúdo.         |
+| Catálogo                     | Uma coluna até 600 px, duas de 601 a 900 px e três acima de 900 px. O campo de busca acompanha a largura disponível até 320 px. |
+| Prática                      | Até 768 px, a demonstração e a câmera ficam empilhadas. Acima dessa largura, ficam lado a lado.                                 |
+
+Os vídeos usam `object-fit: contain` para preservar o enquadramento dos gestos.
+Podem aparecer faixas escuras quando a proporção do vídeo difere da área de
+exibição. A webcam e o canvas usam o mesmo enquadramento e espelhamento para
+manter os pontos alinhados à imagem.
+
 ## Vídeos dos cartões
 
-- Os vídeos começam automaticamente, sem áudio, e são repetidos continuamente.
+- Os vídeos usam `autoplay`, `muted`, `loop` e `playsinline` para iniciar sem
+  áudio e repetir dentro do cartão, conforme as permissões do navegador.
 - Os controles nativos permitem reproduzir, pausar, ajustar o volume, percorrer
   o vídeo e entrar em tela cheia, conforme o suporte do navegador.
 - O arquivo [`css/componentes/cartoes-sinais.css`](css/componentes/cartoes-sinais.css)
@@ -203,9 +221,10 @@ Depois, acesse:
 http://localhost:8000/
 ```
 
-Também é possível usar a extensão **Live Server** do VS Code. Todos os caminhos
-internos são relativos à raiz do projeto e funcionam tanto localmente quanto no
-GitHub Pages.
+Também é possível usar a extensão **Live Server** do VS Code. Para testar o
+layout no computador, abra as ferramentas de desenvolvedor e ative a simulação
+de dispositivos. Para testar a câmera em um celular, use uma página HTTPS.
+O endereço HTTP da máquina na rede local pode bloquear o acesso à câmera.
 
 Para utilizar a detecção, é necessário:
 
@@ -229,9 +248,30 @@ Para aplicar a formatação automaticamente:
 npx prettier --write "**/*.{html,css,js,md}"
 ```
 
+## Como testar a responsividade
+
+1. Alterne entre 320, 768 e 1366 px de largura. Confira se aparecem um, dois
+   e três cartões por linha, respectivamente, sem rolagem horizontal.
+2. Role a página e verifique se os textos, imagens e cartões aparecem por
+   inteiro. Confira se os créditos ficam separados do botão **Começar agora**.
+3. Busque por **Tchau**. Apenas o cartão correspondente deve permanecer visível.
+   Limpe a busca para restaurar os três cartões.
+4. Na área de prática, inicie o vídeo pelo botão central, toque no vídeo para
+   pausar e mova a barra de progresso até a metade.
+5. Ative a câmera, altere a largura da janela e confira o alinhamento dos
+   pontos com a imagem. Selecione **Fechar câmera** e verifique se o navegador
+   encerrou a captura.
+
 ## Verificações realizadas
 
-Durante a refatoração, foram verificados:
+Na atualização do layout, o site foi testado no Chrome em 19 larguras entre 320 e
+1920 px, sem rolagem horizontal. A busca e os controles de reprodução foram
+verificados em 360 e 1280 px. As animações foram conferidas em 320, 768 e
+1366 px. Com uma câmera simulada, foram testados o início e o encerramento da
+captura e a coincidência das dimensões e da posição do vídeo e do canvas em
+360, 844 e 1280 px. A validação com câmera física em celulares continua pendente.
+
+### Verificações de refatorações anteriores
 
 - carregamento da página em navegador baseado em Chromium, nos tamanhos desktop e móvel;
 - estados de Play e Pause, ocultação temporizada e clique direto no vídeo;
