@@ -13,8 +13,10 @@ O projeto é realizado pelo **NEABI Tia Ciata da Universidade Tecnológica Feder
 
 - Página inicial responsiva com apresentação do projeto e do povo Ka’apor.
 - Seções sobre história, cultura, conhecimentos tradicionais e língua de sinais.
-- Cartões experimentais com vídeos locais dos sinais, reprodução automática
-  sem áudio, repetição contínua e controles nativos do navegador.
+- Cartões experimentais com vídeos locais, categoria, descrição do movimento,
+  características do sinal e créditos da fonte.
+- Características organizadas em duas colunas para identificar as mãos
+  utilizadas, a localização e o tipo de movimento de cada sinal.
 - Acervo local inicial com 17 vídeos de sinais para expansão dos cartões.
 - Busca que filtra os cartões pelo conteúdo visível.
 - Animações de entrada durante a rolagem, com suporte à preferência por movimento reduzido.
@@ -38,8 +40,10 @@ posições, mas ainda não classifica nem avalia qual sinal está sendo realizad
 pelo usuário.
 
 O acervo contém 17 vídeos, mas somente os vídeos de “açúcar” e “bom” estão
-associados a cartões nesta versão. Os títulos, descrições, links e associações
-entre sinais e cartões ainda são provisórios. Consulte
+associados a cartões nesta versão. O cartão de “açúcar” já apresenta a categoria,
+a descrição, as características do sinal e o crédito da fonte. Os demais
+títulos, descrições, links e associações entre sinais e cartões ainda são
+provisórios. Consulte
 [Limitações conhecidas](#limitações-conhecidas) antes de usar o projeto em uma
 demonstração pública.
 
@@ -48,12 +52,12 @@ demonstração pública.
 Cada seção se adapta à largura disponível. Por exemplo, em uma tela de 768 px,
 o catálogo exibe dois cartões por linha e a câmera fica abaixo da demonstração.
 
-| Seção                        | Comportamento por largura de tela                                                                                               |
-| ---------------------------- | ------------------------------------------------------------------------------------------------------------------------------- |
-| Cabeçalho                    | Até 1100 px, a navegação fica abaixo do logotipo e do botão de contato. Até 600 px, os links formam duas colunas.               |
-| Abertura e conteúdo cultural | Até 850 px, o texto aparece acima da imagem ou do vídeo. Os créditos da abertura têm espaço próprio abaixo do conteúdo.         |
-| Catálogo                     | Uma coluna até 600 px, duas de 601 a 900 px e três acima de 900 px. O campo de busca acompanha a largura disponível até 320 px. |
-| Prática                      | Até 768 px, a demonstração e a câmera ficam empilhadas. Acima dessa largura, ficam lado a lado.                                 |
+| Seção                        | Comportamento por largura de tela                                                                                                                                                                            |
+| ---------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Cabeçalho                    | Até 1100 px, a navegação fica abaixo do logotipo e do botão de contato. Até 600 px, os links formam duas colunas.                                                                                            |
+| Abertura e conteúdo cultural | Até 850 px, o texto aparece acima da imagem ou do vídeo. Os créditos da abertura têm espaço próprio abaixo do conteúdo.                                                                                      |
+| Catálogo                     | Uma coluna até 600 px, duas de 601 a 900 px e três acima de 900 px. Dentro do cartão, os rótulos e valores permanecem alinhados em duas colunas. O campo de busca acompanha a largura disponível até 320 px. |
+| Prática                      | Até 768 px, a demonstração e a câmera ficam empilhadas. Acima dessa largura, ficam lado a lado.                                                                                                              |
 
 Os vídeos usam `object-fit: contain` para preservar o enquadramento dos gestos.
 Podem aparecer faixas escuras quando a proporção do vídeo difere da área de
@@ -70,6 +74,27 @@ manter os pontos alinhados à imagem.
   dimensiona os vídeos para ocupar a largura disponível no card.
 - Os demais arquivos disponíveis em [`videos/`](videos/) formam um acervo
   inicial para a expansão futura da lista de sinais.
+
+## Estrutura dos cartões
+
+O conteúdo detalhado de um sinal segue a mesma ordem visual e semântica:
+
+1. vídeo ou imagem demonstrativa;
+2. nome do sinal e categoria;
+3. descrição textual do movimento;
+4. mãos utilizadas, localização e movimento;
+5. crédito e link para a fonte.
+
+O nome e a categoria ficam alinhados pelo contêiner `.card-cabecalho`. As
+características usam uma lista de descrição (`<dl>`): cada `<dt>` reúne o ícone
+e o rótulo, enquanto o `<dd>` contém o valor correspondente. Em cada linha, uma
+grade CSS mantém rótulo e valor em duas colunas, inclusive em telas pequenas.
+
+Os ícones das características são SVGs decorativos embutidos no HTML e ficam
+ocultos da árvore de acessibilidade. As regras visuais dos cartões estão
+centralizadas em
+[`css/componentes/cartoes-sinais.css`](css/componentes/cartoes-sinais.css),
+evitando que estilos do catálogo fiquem misturados aos da área de prática.
 
 ## Comportamento do player
 
@@ -187,6 +212,11 @@ Aprenda-Ka-apor/
 
 O arquivo [`css/estilos.css`](css/estilos.css) é o único ponto de entrada dos estilos. Seus imports seguem do escopo mais amplo para o mais específico: variáveis, base global, componentes e estilos de página. Essa ordem reduz conflitos de especificidade e mantém cores e tipografia centralizadas.
 
+O componente de cartões concentra sua própria estrutura visual, incluindo
+cabeçalho, categoria, descrição, grade de características, créditos e ajustes
+responsivos. O arquivo de estilos da área de prática permanece responsável
+somente pela demonstração, webcam e elementos relacionados à prática.
+
 As funcionalidades principais estão separadas por responsabilidade. Os módulos
 de animação, busca e player usam escopo isolado. Os vídeos dos cartões usam os
 controles nativos do navegador, enquanto o vídeo da área de prática possui uma
@@ -251,7 +281,9 @@ npx prettier --write "**/*.{html,css,js,md}"
 ## Como testar a responsividade
 
 1. Alterne entre 320, 768 e 1366 px de largura. Confira se aparecem um, dois
-   e três cartões por linha, respectivamente, sem rolagem horizontal.
+   e três cartões por linha, respectivamente, sem rolagem horizontal. No cartão
+   de “açúcar”, verifique se os rótulos e valores das características continuam
+   alinhados e se a categoria permanece ao lado do título.
 2. Role a página e verifique se os textos, imagens e cartões aparecem por
    inteiro. Confira se os créditos ficam separados do botão **Começar agora**.
 3. Busque por **Tchau**. Apenas o cartão correspondente deve permanecer visível.

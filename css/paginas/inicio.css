@@ -235,7 +235,7 @@
   margin-bottom: 27px;
   color: var(--cor-branco);
   font-family: var(--fonte-principal);
-  font-size: clamp(2rem, 5vw, 3.75rem);
+  font-size: clamp(2rem, 5vw, 3.55rem);
   font-weight: 800;
   letter-spacing: -0.062em;
   line-height: 1.04;
@@ -292,6 +292,14 @@ video.sobre-imagem {
 
   .aprender-sinais {
     padding-top: 44px;
-    clip-path: polygon(0 0, 25% 18px, 50% 32px, 75% 36px, 100% 28px, 100% 100%, 0 100%);
+    clip-path: polygon(
+      0 0,
+      25% 18px,
+      50% 32px,
+      75% 36px,
+      100% 28px,
+      100% 100%,
+      0 100%
+    );
   }
 }

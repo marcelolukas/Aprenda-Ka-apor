@@ -342,14 +342,14 @@
         </div>
       </section>
 
-      <section class="aprender-sinais">
+      <section class="aprender-sinais" id="sinais">
         <div class="container">
           <div class="container-aprender-sinais">
             <h2 class="titulo-aprender-sinais reveal">
-              Conheça alguns Sinais do Povo Ka'apor
+              Conheça alguns dos sinais documentados sobre o povo Ka’apor.
             </h2>
             <p class="descricao-aprender-sinais reveal reveal-delay">
-              Conheça os sinais, observe seus movimentos e descubra seus
+              Descubra alguns dos sinais utilizados pelo povo Ka’apor e seus
               significados.
             </p>
           </div>
@@ -359,74 +359,101 @@
             class="busca-sinais"
             data-busca-sinais
             value=""
-            placeholder="Pesquise um sinal da língua Ka'apor"
+            placeholder="Digite o nome de um sinal..."
             aria-label="Pesquise um sinal da língua Ka'apor"
           />
 
           <div class="cards-grid">
             <ul class="lista-sinais" data-lista-sinais>
               <li data-categoria="alimentacao">
-  <article class="card reveal reveal-delay">
+                <article class="card reveal reveal-delay">
+                  <!-- Vídeo demonstrativo -->
+                  <video
+                    class="video-sinais"
+                    src="videos/acucar-sinal.mp4"
+                    autoplay
+                    loop
+                    muted
+                    controls
+                    playsinline
+                  ></video>
 
-    <!-- Vídeo demonstrativo -->
-    <video
-      class="video-sinais"
-      src="videos/acucar-sinal.mp4"
-      autoplay
-      loop
-      muted
-      controls
-      playsinline
-    ></video>
+                  <div class="card-body">
+                    <div class="card-cabecalho">
+                      <!-- Nome do sinal -->
+                      <h3 class="card-title">Açúcar</h3>
+                      <span class="card-categoria">Alimentação</span>
+                    </div>
 
-    <div class="card-body">
+                    <!-- Descrição do movimento -->
+                    <p class="card-text">
+                      Aproxime o dedo indicador da boca e, em seguida, movimente
+                      a mão para baixo, realizando um movimento circular.
+                    </p>
 
+                    <!-- Características do sinal -->
+                    <dl class="card-caracteristicas">
+                      <div class="card-caracteristica">
+                        <dt>
+                          <svg
+                            viewBox="0 0 24 24"
+                            aria-hidden="true"
+                            focusable="false"
+                          >
+                            <path
+                              d="M18 11V6a2 2 0 0 0-4 0v4-6a2 2 0 0 0-4 0v6-4a2 2 0 0 0-4 0v6.5l-1.2-1.2a2 2 0 0 0-2.8 2.8l4.6 4.6A4.5 4.5 0 0 0 9.8 20H14a6 6 0 0 0 6-6v-3a2 2 0 0 0-2-2"
+                            />
+                          </svg>
+                          Mãos utilizadas
+                        </dt>
+                        <dd>Uma mão</dd>
+                      </div>
+                      <div class="card-caracteristica">
+                        <dt>
+                          <svg
+                            viewBox="0 0 24 24"
+                            aria-hidden="true"
+                            focusable="false"
+                          >
+                            <path
+                              d="M20 10c0 5-8 11-8 11S4 15 4 10a8 8 0 1 1 16 0Z"
+                            />
+                            <circle cx="12" cy="10" r="2.5" />
+                          </svg>
+                          Localização
+                        </dt>
+                        <dd>Próximo à boca</dd>
+                      </div>
+                      <div class="card-caracteristica">
+                        <dt>
+                          <svg
+                            viewBox="0 0 24 24"
+                            aria-hidden="true"
+                            focusable="false"
+                          >
+                            <path d="M3 12a9 9 0 1 0 3-6.7L3 8" />
+                            <path d="M3 3v5h5" />
+                          </svg>
+                          Movimento
+                        </dt>
+                        <dd>Aproximação e rotação</dd>
+                      </div>
+                    </dl>
 
-      <!-- Nome do sinal -->
-      <h3 class="card-title">Açúcar</h3>
-
-      <!-- Descrição do movimento -->
-      <p class="card-text">
-        Aproxime o dedo indicador da boca e, em seguida,
-        movimente a mão para baixo, realizando um
-        movimento circular.
-      </p>
-
-      <!-- Características do sinal -->
-      <div class="card-caracteristicas">
-
-        <div class="card-caracteristica">
-          <span>Mãos utilizadas</span>
-          <strong>Uma mão</strong>
-        </div>
-
-        <div class="card-caracteristica">
-          <span>Localização</span>
-          <strong>Próximo à boca</strong>
-        </div>
-
-        <div class="card-caracteristica">
-          <span>Movimento</span>
-          <strong>Aproximação e rotação</strong>
-        </div>
-
-      </div>
-
-      <!-- Créditos do vídeo -->
-      <p class="card-fonte">
-        Vídeo:
-        <a
-          href="https://projetolucinda.com.br/lexico/"
-          target="_blank"
-          rel="noopener"
-        >
-          Projeto Lucinda
-        </a>
-      </p>
-
-    </div>
-  </article>
-</li>
+                    <!-- Créditos do vídeo -->
+                    <p class="card-fonte">
+                      Créditos:
+                      <a
+                        href="https://projetolucinda.com.br/lexico/"
+                        target="_blank"
+                        rel="noopener"
+                      >
+                        Projeto Lucinda
+                      </a>
+                    </p>
+                  </div>
+                </article>
+              </li>
 
               <li>
                 <article class="card reveal reveal-delay reveal-delay-2">

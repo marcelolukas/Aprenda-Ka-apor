@@ -22,8 +22,8 @@
   width: 100%;
   height: 100%;
   overflow: hidden;
-  border: 1px solid rgb(156 209 186 / 24%);
-  border-radius: 8px;
+  border: 1px solid var(--cor-branco);
+  border-radius: 12px;
   background-color: var(--cor-cinza-claro);
 }
 
@@ -35,35 +35,109 @@
   background-color: var(--cor-preto);
   width: 100%;
   height: auto;
-  border-bottom: 1px solid #000000;
-  border-radius: 8px;
+  border-bottom: 1px solid rgb(16 61 46 / 12%);
 }
 
 .card-body {
   display: flex;
   flex: 1;
   flex-direction: column;
-  padding: 12px;
+  padding: 20px 24px 14px;
   color: #000000;
+}
+
+.card-cabecalho {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
 }
 
 .card-title {
   margin: 0;
-  font-size: 14px;
-  display: inline-block;
+  color: var(--cor-verde-escuro);
+  font-size: clamp(1.4rem, 2.2vw, 1.75rem);
+  font-weight: 800;
+  line-height: 1.15;
+}
+
+.card-categoria {
+  flex: 0 0 auto;
   width: fit-content;
-  padding: 5px 5px;
-  margin-bottom:5px ;
-  border-radius: 6px;
+  padding: 5px 10px;
+  border-radius: 7px;
   background-color: var(--cor-amarelo);
-  color: var(--cor-verde);
+  color: var(--cor-verde-escuro);
+  font-size: 12px;
   font-weight: 700;
+  line-height: 1.25;
 }
 
 .card-text {
-  margin: 12px 0 24px;
-  font-size: 15.2px;
-  font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+  margin: 14px 0 16px;
+  color: #273a33;
+  font-size: 14px;
+  line-height: 1.6;
+  text-align: left;
+}
+
+.card-caracteristicas {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+  padding: 13px 0 12px;
+  border-top: 1px solid #d3dcd8;
+  border-bottom: 1px solid #d3dcd8;
+}
+
+.card-caracteristica {
+  display: grid;
+  grid-template-columns: minmax(132px, 0.9fr) minmax(0, 1.1fr);
+  align-items: start;
+  gap: 14px;
+}
+
+.card-caracteristica dt,
+.card-caracteristica dd {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.35;
+}
+
+.card-caracteristica dt {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  color: #52655e;
+}
+
+.card-caracteristica dd {
+  color: var(--cor-verde-escuro);
+  font-weight: 700;
+}
+
+.card-caracteristica svg {
+  flex: 0 0 17px;
+  width: 17px;
+  height: 17px;
+  fill: none;
+  stroke: currentcolor;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.card-fonte {
+  margin: 0;
+  padding-top: 13px;
+  color: #52655e;
+  font-size: 12px;
+}
+
+.card-fonte a {
+  color: var(--cor-verde-escuro);
+  font-weight: 700;
+  text-decoration: none;
 }
 
 .card-btn {
@@ -103,7 +177,7 @@
   min-height: 44px;
   padding: 10px 40px 10px 14px;
   border-radius: 8px;
-  outline-offset: 3px;
+  outline-offset: 1px;
   background-image: url("../../assets/icons/search.svg");
   background-repeat: no-repeat;
   background-position: right 14px center;
@@ -116,8 +190,8 @@
   appearance: none;
 }
 
-.card-fonte a:hover{
- color: #103D2E;
+.card-fonte a:hover {
+  text-decoration: underline;
 }
 
 @media (max-width: 900px) {
@@ -129,5 +203,14 @@
 @media (max-width: 600px) {
   .lista-sinais {
     grid-template-columns: minmax(0, 1fr);
+  }
+
+  .card-body {
+    padding-inline: 20px;
+  }
+
+  .card-caracteristica {
+    grid-template-columns: minmax(128px, 0.9fr) minmax(0, 1.1fr);
+    gap: 10px;
   }
 }

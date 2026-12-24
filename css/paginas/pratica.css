@@ -212,67 +212,6 @@
   transform: scaleX(-1);
 }
 
-/* Categoria do sinal */
-.card-categoria {
-  display: inline-block;
-  width: fit-content;
-  padding: 5px 5px;
-  margin-bottom:5px ;
-  border-radius: 6px;
-  background-color: var(--cor-amarelo);
-  color: var(--cor-verde);
-  font-size: 11px;
-  font-weight: 700;
-}
-
-/* Área das características do sinal */
-.card-caracteristicas {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 130px), 1fr));
-  gap: 16px;
-  margin-top: 20px;
-  padding-top: 20px;
-  border-top: 1px solid #dcdcdc;
-}
-
-/* Organização de cada característica */
-.card-caracteristica {
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-}
-
-/* Nome da característica */
-.card-caracteristica span {
-  font-size: 12px;
-  color: #666666;
-}
-
-/* Valor da característica */
-.card-caracteristica strong {
-  font-size: 14px;
-  color: var(--cor-verde);
-  font-weight: 700;
-}
-
-/* Movimento ocupa as duas colunas */
-.card-caracteristica:last-child {
-  grid-column: 1 / -1;
-}
-
-/* Créditos do vídeo */
-.card-fonte {
-  font-size: 12px;
-  color: #666666;
-  margin-top: 20px;
-}
-
-/* Link da fonte */
-.card-fonte a {
-  color: var(--cor-verde);
-  text-decoration: underline;
-}
-
 @media (max-width: 768px) {
   .container-praticar-cards {
     flex-direction: column;
